@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 台灣美光勞資爭議核心訴求與大事記</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --text: #334155;
+      --title: #1e293b;
+      --muted: #64748b;
+      --axis: #3f3f46;
+      --border: #e2e8f0;
+      /* 四色循環主題 */
+      --c-green: #22a06b;
+      --c-red: #e64a3b;
+      --c-teal: #008b8b;
+      --c-yellow: #f5b400;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2.5rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* 標題區 */
+    .header-block {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--title);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .header-title span.arrows {
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: -2px;
+    }
+    .header-summary {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: #475569;
+      background: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--c-teal);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    /* 分頁切換 */
+    .tabs {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #e2e8f0;
+      border: none;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #475569;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover {
+      background: #cbd5e1;
+      color: var(--title);
+    }
+    .tab-btn.active {
+      background: var(--axis);
+      color: #ffffff;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ================= 第一分頁：糾紛起因、剪刀差圖表與核心訴求 ================= */
+    .context-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .context-card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--title);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .section-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      color: #fff;
+      background: var(--c-teal);
+    }
+    .section-badge.red { background: var(--c-red); }
+    .section-badge.green { background: var(--c-green); }
+
+    .lead-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      margin-bottom: 1.15rem;
+      line-height: 1.65;
+    }
+
+    /* 剪刀差核心標語框 */
+    .scissors-callout {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 5px solid var(--c-red);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .scissors-text {
+      font-size: 0.95rem;
+      color: #881337;
+      font-weight: 600;
+    }
+    .scissors-text strong {
+      font-size: 1.05rem;
+      color: #be123c;
+    }
+    .scissors-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .pill-stat {
+      background: #ffffff;
+      border: 1px solid #fda4af;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #be123c;
+    }
+
+    /* 雙欄剪刀差對照圖表（公司毛利率 vs 三家員工實質年薪） */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .chart-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1.3rem;
+    }
+    .chart-box.salary-box {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .chart-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--title);
+      margin-bottom: 0.25rem;
+    }
+    .chart-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .bar-row {
+      margin-bottom: 1rem;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.86rem;
+      margin-bottom: 0.3rem;
+    }
+    .bar-company {
+      font-weight: 700;
+      color: var(--title);
+    }
+    .bar-company.micron-label { color: var(--c-red); }
+    .bar-val {
+      font-weight: 800;
+      color: #1e293b;
+      font-size: 0.86rem;
+    }
+    .bar-val.micron-val { color: var(--c-red); }
+    .bar-track {
+      width: 100%;
+      height: 15px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .bar-fill.hynix { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+    .bar-fill.micron { background: linear-gradient(90deg, #dc2626, #ef4444); }
+    .bar-fill.tsmc { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .bar-note {
+      font-size: 0.77rem;
+      color: #475569;
+      margin-top: 0.25rem;
+      line-height: 1.45;
+    }
+
+    /* 三階段營運與獎金演變卡片 */
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .era-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .era-year {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--c-teal);
+      margin-bottom: 0.3rem;
+    }
+    .era-item.highlight {
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+    .era-item.highlight .era-year { color: var(--c-red); }
+    .era-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--title);
+      margin-bottom: 0.35rem;
+    }
+    .era-desc {
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    /* 三家大廠完整數據與分潤對照表 */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    table.comp-table th,
+    table.comp-table td {
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.comp-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--title);
+    }
+    table.comp-table tr.row-micron {
+      background: #fff1f2;
+    }
+    table.comp-table tr.row-micron td {
+      color: #9f1239;
+      font-weight: 600;
+    }
+    .table-footnote {
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* 關工核心訴求置頂強調橫幅 */
+    .union-highlight-banner {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 1px solid #99f6e4;
+      border-left: 5px solid var(--c-teal);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+    .union-highlight-banner .banner-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f766e;
+      margin-bottom: 0.4rem;
+    }
+    .union-highlight-banner p {
+      font-size: 0.9rem;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* 中央 vs 地方訴求雙欄 */
+    .petition-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .petition-col {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      background: #f8fafc;
+    }
+    .petition-col.central { border-top: 4px solid var(--c-teal); }
+    .petition-col.local { border-top: 4px solid var(--c-green); }
+    .petition-col h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--title);
+      margin-bottom: 0.85rem;
+    }
+    .petition-list {
+      list-style: none;
+    }
+    .petition-list li {
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 0.87rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+    .petition-list li:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .petition-list li strong {
+      display: block;
+      color: var(--title);
+      margin-bottom: 0.2rem;
+      font-size: 0.92rem;
+    }
+    .petition-list li.priority-item strong {
+      color: #0f766e;
+    }
+
+    /* 爭議點條列 */
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .issue-box {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--c-red);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      background: #fafafa;
+    }
+    .issue-box.admin-stall {
+      border-left-color: var(--c-yellow);
+    }
+    .issue-box h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--title);
+      margin-bottom: 0.45rem;
+    }
+    .issue-box p {
+      font-size: 0.86rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    /* ================= 垂直主軸時間軸（第二、三分頁） ================= */
+    .v-timeline {
+      position: relative;
+      padding: 1rem 0 3rem;
+    }
+    .v-timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 12px;
+      left: 50%;
+      width: 3px;
+      background-color: var(--axis);
+      transform: translateX(-50%);
+    }
+    .v-timeline::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 14px solid var(--axis);
+    }
+
+    .t-row {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 2.75rem;
+      width: 100%;
+    }
+    .t-row:last-child { margin-bottom: 0; }
+
+    .axis-dot {
+      position: absolute;
+      left: 50%;
+      top: 27px;
+      transform: translate(-50%, 0);
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border: 3px solid var(--axis);
+      border-radius: 50%;
+      z-index: 3;
+    }
+
+    .t-side {
+      width: 50%;
+      display: flex;
+      align-items: flex-start;
+    }
+    .t-row.left { justify-content: flex-start; }
+    .t-row.left .t-side { flex-direction: row-reverse; padding-right: 0; }
+    .t-row.right { justify-content: flex-end; }
+    .t-row.right .t-side { flex-direction: row; padding-left: 0; }
+
+    .stem-line {
+      width: 32px;
+      height: 2px;
+      background-color: #64748b;
+      flex-shrink: 0;
+      margin-top: 33px;
+    }
+
+    .icon-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      z-index: 2;
+    }
+    .icon-circle svg {
+      width: 32px;
+      height: 32px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .t-info {
+      max-width: 335px;
+      position: relative;
+      padding-top: 4px;
+    }
+    .t-row.right .t-info { margin-left: 14px; text-align: left; }
+    .t-row.left .t-info { margin-right: 14px; text-align: right; }
+
+    .date-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .t-row.left .date-header { flex-direction: row-reverse; }
+    .l-bracket {
+      width: 18px;
+      height: 14px;
+      border-top: 2px solid #64748b;
+      flex-shrink: 0;
+    }
+    .t-row.right .l-bracket {
+      border-left: 2px solid #64748b;
+      border-top-left-radius: 6px;
+      margin-top: 8px;
+    }
+    .t-row.left .l-bracket {
+      border-right: 2px solid #64748b;
+      border-top-right-radius: 6px;
+      margin-top: 8px;
+    }
+
+    .date-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .event-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--title);
+      margin-bottom: 6px;
+    }
+    .event-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .event-desc p + p { margin-top: 6px; }
+
+    .detail-list {
+      list-style: none;
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: left;
+    }
+    .detail-list li {
+      font-size: 0.84rem;
+      color: #334155;
+      padding: 2px 0;
+    }
+    .detail-list li strong { color: var(--c-red); }
+    .detail-list.yellow-accent li strong { color: #b45309; }
+
+    .theme-green .icon-circle { background-color: var(--c-green); }
+    .theme-green .date-text { color: var(--c-green); }
+    .theme-red .icon-circle { background-color: var(--c-red); }
+    .theme-red .date-text { color: var(--c-red); }
+    .theme-teal .icon-circle { background-color: var(--c-teal); }
+    .theme-teal .date-text { color: var(--c-teal); }
+    .theme-yellow .icon-circle { background-color: var(--c-yellow); }
+    .theme-yellow .date-text { color: #d99b00; }
+
+    .future-box {
+      margin-top: 2.5rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+    }
+    .future-box h3 {
+      font-size: 1.05rem;
+      color: var(--c-red);
+      margin-bottom: 0.75rem;
+    }
+    .future-box ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .future-box li {
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .future-box li:last-child { border-bottom: none; }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2.5rem;
+    }
+
+    /* 手機版響應式 */
+    @media (max-width: 760px) {
+      .v-timeline::before,
+      .v-timeline::after,
+      .axis-dot { left: 24px; }
+      .axis-dot { top: 20px; }
+      .t-row,
+      .t-row.left,
+      .t-row.right { justify-content: flex-start; }
+      .t-side,
+      .t-row.left .t-side,
+      .t-row.right .t-side {
+        width: 100%;
+        flex-direction: row;
+        padding-left: 24px;
+      }
+      .stem-line { width: 20px; margin-top: 26px; }
+      .icon-circle { width: 54px; height: 54px; }
+      .icon-circle svg { width: 26px; height: 26px; }
+      .t-info,
+      .t-row.left .t-info,
+      .t-row.right .t-info {
+        max-width: none;
+        flex: 1;
+        margin-left: 12px;
+        margin-right: 0;
+        text-align: left;
+      }
+      .t-row.left .date-header { flex-direction: row; }
+      .t-row.left .l-bracket {
+        border-right: none;
+        border-left: 2px solid #64748b;
+        border-top-right-radius: 0;
+        border-top-left-radius: 6px;
+      }
+      .date-text { font-size: 1.15rem; }
+
+      .era-grid,
+      .charts-grid,
+      .issue-grid,
+      .petition-grid {
+        grid-template-columns: 1fr;
+      }
+      .context-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-block">
+      <div class="header-title">2026 台灣美光勞資爭議核心訴求與大事記 <span class="arrows">&gt;&gt;</span></div>
+      <div class="header-summary">
+        <strong>現況速覽：</strong>基層員工目前最核心的兩大訴求為<strong>「儘速核發台灣美光關係企業工會（關工）立案證書，整合跨廠團結權」</strong>，以及<strong>「獎金計算公式透明化、刪除限縮言論與罷工權的和平義務條款」</strong>。
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('petition-tab', this)">一、核心訴求與糾紛起因</button>
+      <button class="tab-btn" onclick="switchTab('main-tl', this)">二、勞資協商與罷工大事記</button>
+      <button class="tab-btn" onclick="switchTab('media-tl', this)">三、財經輿論戰時間軸</button>
+    </div>
+
+    <!-- 分頁 1：核心訴求與糾紛起因（預設第一個開啟） -->
+    <div id="petition-tab" class="tab-content active">
+
+      <!-- 區塊 1：為何美光有勞資糾紛（公司比台積電賺、員工卻只領一半） -->
+      <section class="context-card">
+        <h2><span class="section-badge">糾紛起因</span> 為何爆發爭議？美光毛利超越台積電，台灣員工年薪卻僅約 200 萬（遠低於台積電與海力士）</h2>
+        <p class="lead-desc">
+          台灣美光僱用約 1.5 萬名員工。爭議的核心在於嚴重的<strong>「獲利與分配剪刀差」</strong>——2026 年受惠 AI 與 HBM 浪潮，美光單季毛利率衝上 <strong>84.9%</strong>（與 SK 海力士的 85.7% 並駕齊驅、全面超越台積電的 67.7%）；然而，當 SK 海力士提撥營業利益 10%（前三季人均績效獎金即破千萬台幣）、台積電提撥稅後淨利 4.7%（基層年薪約 350 萬水準）時，台灣美光基層員工年薪卻<strong>僅約 200 萬元</strong>，且獎金算式完全黑箱。
+        </p>
+
+        <!-- 強烈對比標語 -->
+        <div class="scissors-callout">
+          <div class="scissors-text">
+            <strong>【強烈失衡現況】</strong>美光毛利率（84.9%）超越台積電（67.7%），員工平均年薪卻僅約 200 萬（台積電約 350 萬、海力士光獎金即破千萬）！
+          </div>
+          <div class="scissors-pills">
+            <span class="pill-stat">海力士：年薪破千萬級</span>
+            <span class="pill-stat">台積電：約 350 萬</span>
+            <span class="pill-stat">台灣美光：僅約 200 萬</span>
+          </div>
+        </div>
+
+        <!-- 視覺化雙圖表：左邊公司毛利率（美光贏台積電） vs 右邊三家員工年薪對照 -->
+        <div class="charts-grid">
+          <!-- 圖表 A：公司有多賺（毛利率對照） -->
+          <div class="chart-box">
+            <div class="chart-title">對照一：公司獲利能力（2026 最新毛利率）</div>
+            <div class="chart-subtitle">美光毛利率高達 84.9%，獲利效率全面超越台積電</div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-company">SK 海力士（SK Hynix）</span>
+                <span class="bar-val">85.7%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill hynix" style="width: 85.7%;"></div></div>
+              <div class="bar-note">2026 Q3 單季毛利率（營業利益率達 80%）</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-company micron-label">台灣美光（Micron）▲ 超越台積電</span>
+                <span class="bar-val micron-val">84.9%（全年 80.7%）</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill micron" style="width: 84.9%;"></div></div>
+              <div class="bar-note">FY26 Q3 單季毛利率達 84.9%，全年淨利 849.7 億美元</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-company">台積電（TSMC）</span>
+                <span class="bar-val">67.7%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill tsmc" style="width: 67.7%;"></div></div>
+              <div class="bar-note">2026 Q2 單季高點（Q1–Q3 區間 66.2%–67.7%）</div>
+            </div>
+          </div>
+
+          <!-- 圖表 B：三家員工實際薪酬水準對照 -->
+          <div class="chart-box salary-box">
+            <div class="chart-title">對照二：三家大廠員工年薪／獎金水準（新台幣）</div>
+            <div class="chart-subtitle">同享 2026 AI 紅利，台灣美光基層年薪卻大幅落後同業</div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-company">SK 海力士（SK Hynix）</span>
+                <span class="bar-val">破 1,000 萬元（全年預估）</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill hynix" style="width: 100%;"></div></div>
+              <div class="bar-note"><strong>營業利益 10%</strong> 全員分紅；2026 上半年人均已領 1.44 億韓元（約 340 萬台幣），前三季累計計提獎金更達 5.02 億韓元（約 1,100 萬台幣）</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-company">台積電（TSMC）基層員工</span>
+                <span class="bar-val">約 350 萬元</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill tsmc" style="width: 58%;"></div></div>
+              <div class="bar-note">明文提撥<strong>稅後淨利 4.7%</strong> 作為員工分紅，且依法每年公開申報非主管全時員工薪資中位數</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-company micron-label">台灣美光（Micron）基層員工 ▼</span>
+                <span class="bar-val micron-val">僅約 200 萬元</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill micron" style="width: 33%;"></div></div>
+              <div class="bar-note">無明文利潤分享比例、IPP 獎金算式黑箱；且外商子公司免受證交所薪資中位數揭露規範</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 三階段營運與獎金演變卡片 -->
+        <div class="era-grid">
+          <div class="era-item">
+            <div class="era-year">2023 年</div>
+            <div class="era-title">景氣寒冬、共體時艱</div>
+            <div class="era-desc">記憶體市場低迷，美光裁員並停發獎金，台灣約 1.5 萬名員工選擇與公司共度難關。</div>
+          </div>
+          <div class="era-item">
+            <div class="era-year">2025 年</div>
+            <div class="era-title">營運創高卻稱「未達標」</div>
+            <div class="era-desc">營運大幅回溫創高，管理層卻在無任何量化指標下單方面宣稱「未達標 100%」，僅以「體諒員工」為由酌情發放 110% 獎金。</div>
+          </div>
+          <div class="era-item highlight">
+            <div class="era-year">2026 年</div>
+            <div class="era-title">毛利超越台積電、年薪卻僅 200 萬</div>
+            <div class="era-desc">受惠 AI 與 HBM 浪潮，美光單季毛利率飆升至 84.9%、全年淨利達 849.7 億美元，但台灣員工年薪僅約 200 萬且獎金依然缺乏公開量化公式。</div>
+          </div>
+        </div>
+
+        <!-- 三家大廠完整數據與分紅制度彙整表 -->
+        <div class="table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th style="width: 19%;">企業名稱</th>
+                <th style="width: 17%;">2026 統計期間</th>
+                <th style="width: 18%;">實際淨利（USD）</th>
+                <th style="width: 14%;">毛利率</th>
+                <th style="width: 32%;">員工年薪水準與分紅制度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SK 海力士（SK Hynix）</strong></td>
+                <td>2026 Q1–Q3 累計</td>
+                <td><strong>1,289.0 億美元</strong></td>
+                <td>Q3 單季 <strong>85.7%</strong></td>
+                <td><strong>全年薪酬破千萬台幣級別</strong>（上半年人均已領約 340 萬台幣、前三季累計計提獎金約 1,100 萬台幣）；明文提撥<strong>營業利益 10%</strong> 分紅</td>
+              </tr>
+              <tr class="row-micron">
+                <td>台灣美光（Micron）</td>
+                <td>FY26 Q1–Q3 累計<br><span style="font-weight:400; font-size:0.78rem;">(2025/9–2026/5)</span></td>
+                <td>472.7 億美元<br><span style="font-weight:400; font-size:0.78rem;">(FY26 全年 849.7 億)</span></td>
+                <td>Q3 單季 84.9%<br><span style="font-weight:400; font-size:0.78rem;">(全年 80.7%)</span></td>
+                <td><strong>台灣基層年薪僅約 200 萬元</strong>；無公開量化分潤公式，且外商子公司免受證交所薪資中位數揭露規範</td>
+              </tr>
+              <tr>
+                <td><strong>台積電（TSMC）</strong></td>
+                <td>2026 Q1–Q3 累計</td>
+                <td><strong>643.5 億美元</strong></td>
+                <td><strong>66.2%–67.7%</strong></td>
+                <td><strong>基層年薪約 350 萬元</strong>；明文提撥<strong>稅後淨利 4.7%</strong> 作為員工分紅，並依法每年公開申報非主管薪資中位數</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-footnote">
+            * 註：美光採 9 月制會計年度，FY2026 全年已於 2026 年 9 月 3 日結算（全年營收 1,331.9 億美元、GAAP 淨利 849.7 億美元）。SK 海力士 2026 上半年人均薪酬 1.44 億韓元（約新台幣 340 萬元），前三季累計計提人均績效獎金達 5.02 億韓元（約新台幣 1,100 萬元），數據引自韓國金融監督院半年報與韓媒財報估算。
+          </div>
+        </div>
+      </section>
+
+      <!-- 區塊 2：核心陳情訴求（置頂強調成立關工） -->
+      <section class="context-card">
+        <h2><span class="section-badge green">核心訴求</span> 成立「台灣美光關係企業工會（關工）」與中央／地方陳情分工</h2>
+
+        <div class="union-highlight-banner">
+          <div class="banner-title">首要核心訴求：正式成立「台灣美光關係企業工會（關工）」，打破資方分而治之</div>
+          <p>
+            面對資方採取各個擊破策略，桃園工會已串聯桃園、台中等跨廠區逾 <strong>7,535 名員工</strong>連署，於 2026 年 10 月 27 日正式向<strong>桃園市政府勞動局</strong>遞件申請成立「台灣美光關係企業工會」。唯有取得關係企業工會合法立案證書，全台美光基層才能凝聚成單一對等協商主體，防止少數幹部私下黑箱簽約、真正守護全體員工權益。
+          </p>
+        </div>
+
+        <div class="petition-grid">
+          <div class="petition-col central">
+            <h3>【懇請「立法委員」協助】監督中央部會掃清審查障礙</h3>
+            <ul class="petition-list">
+              <li class="priority-item">
+                <strong>1. 督促經濟部與勞動部加速函覆，促成「關係企業工會（關工）」立案</strong>
+                桃市府審查關工申請案時，已行文向<strong>經濟部</strong>（函詢美光在台各子公司間是否具《公司法》「控制與從屬關係」）與<strong>勞動部</strong>（函詢跨縣市關係企業工會法規適用）請示。懇請督促兩部會儘速完成專業認定並回函，勿以公文往返拖延逾 7,500 名員工的合法團結權。
+              </li>
+              <li>
+                <strong>2. 要求資方公開透明獎酬公式，停止差別待遇威脅</strong>
+                建請勞動部與經濟部要求美光善盡企業社會責任，公開員工獎酬計算算式，不得以「未簽署特定協議」為由剝奪桃園廠員工應有權益。
+              </li>
+              <li>
+                <strong>3. 徹查台中工會黑箱協議與打壓會員爭議</strong>
+                建請勞動部檢視台中工會 10 月 21 日協議之程序適法性，督促工會落實會務資訊公開，杜絕工會內部「文字獄」打壓行為。
+              </li>
+            </ul>
+          </div>
+
+          <div class="petition-col local">
+            <h3>【懇請「桃園市議員」協助】監督桃市府加速發證與調解把關</h3>
+            <ul class="petition-list">
+              <li class="priority-item">
+                <strong>1. 督促桃園市政府勞動局積極追蹤回函、第一時間核發「關工」證書</strong>
+                桃市府為「台灣美光關係企業工會」之法定受理與核發機關，懇請督促勞動局主動追蹤經濟部與勞動部函覆進度，並在收到中央回函後立即完成審查、核發立案證書，避免中央與地方行政程序互踢皮球。
+              </li>
+              <li>
+                <strong>2. 嚴格把關 12 月 4 日勞資爭議調解，拒絕限縮勞動三權條款</strong>
+                針對 12 月 4 日即將於桃園市政府召開的第三次勞資爭議調解會議，懇請督促桃市府勞動局站在保障勞工基本權立場主持公道，遏止資方藉由「和平義務」及言論限制條款架空《勞動三法》。
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 區塊 3：資方爭議點與行政程序卡關 -->
+      <section class="context-card">
+        <h2><span class="section-badge red">四大爭議</span> 資方談判手段、台中工會亂象與跨部會卡關現況</h2>
+        <div class="issue-grid">
+          <div class="issue-box admin-stall">
+            <h3>1. 籌組「台灣美光關係企業工會（關工）」卡在跨部會函詢</h3>
+            <p>桃園工會與跨廠區逾 7,500 名員工於 10 月 27 日向<strong>桃園市政府勞動局</strong>遞件申請成立關係企業工會。目前桃市府已行文向<strong>經濟部</strong>（認定美光在台子公司間是否具《公司法》「控制與從屬關係」）與<strong>勞動部</strong>（認定跨縣市工會法規適用）請示，全案因等待中央回函而停滯至今。</p>
+          </div>
+          <div class="issue-box">
+            <h3>2. 拒絕提供透明算式，以黑箱協議綁架桃園員工</h3>
+            <p>桃園工會已在協商中釋出善意，現階段不再堅持 15% 利潤分配金額，僅要求在既有獎酬架構內公布「明確計算公式」。然而資方不僅拒絕提供算式，更威脅若桃園工會不簽署資方版本協議，桃園廠員工將不適用新獎酬制度。</p>
+          </div>
+          <div class="issue-box">
+            <h3>3. 強推「和平義務」條款，變相剝奪法定勞動三權</h3>
+            <p>資方在協商草案中強行納入嚴苛的「和平義務」、「協商冷卻期」及言論、集會結社限制，企圖透過契約條文封殺工會未來的爭議權與會員發聲空間，違背《工會法》、《團體協約法》及《勞資爭議處理法》精神。</p>
+          </div>
+          <div class="issue-box">
+            <h3>4. 台中工會黑箱簽約放棄罷工權，內部爆發「文字獄」</h3>
+            <p>2026 年 10 月 21 日台中工會少數幹部未經全體會員授權與投票，突襲簽約並放棄罷工權；事後對會員隱匿完整條文，甚至針對在群組質疑黑箱的基層員工進行停權、除名等「文字獄」打壓。</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 分頁 2：勞資爭議垂直時間軸 -->
+    <div id="main-tl" class="tab-content">
+      <div class="v-timeline">
+
+        <!-- 1. 8月 (綠/左) -->
+        <div class="t-row left theme-green">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">2026.08</span></div>
+              <div class="event-title">工會內部啟動意向調查</div>
+              <div class="event-desc">桃園工會進行內部會員意向調查，逾 8 成參與會員表態支持罷工行動。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 9/1 (紅/右) -->
+        <div class="t-row right theme-red">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">09 / 01</span></div>
+              <div class="event-title">爭議引爆，提出四大訴求</div>
+              <div class="event-desc">
+                <p>桃園工會正式對外表態並宣布朝罷工邁進，提出四大核心訴求：</p>
+                <ul class="detail-list">
+                  <li><strong>1.</strong> 禁止對工會成員秋後算帳</li>
+                  <li><strong>2.</strong> 禁止非工會成員搭便車</li>
+                  <li><strong>3.</strong> 2026 增發獎金，獎金看齊南韓海力士、三星</li>
+                  <li><strong>4.</strong> 提供合理的分潤機制與邏輯</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 9/11 (青/左) -->
+        <div class="t-row left theme-teal">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">09 / 11</span></div>
+              <div class="event-title">百萬感謝金方案遭工會拒絕</div>
+              <div class="event-desc">美光宣布發放 100 萬元現金感謝金，但工會認為一次性發錢無法取代制度化分潤與合理計算邏輯，拒絕接受。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 9/21 – 10/7 (黃/右) -->
+        <div class="t-row right theme-yellow">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">09 / 21 – 10 / 07</span></div>
+              <div class="event-title">二次調解破局後啟動投票，正式取得罷工權</div>
+              <div class="event-desc">
+                <p>依《勞資爭議處理法》法定程序，須先經調解不成立才可舉辦罷工投票：</p>
+                <ul class="detail-list yellow-accent">
+                  <li><strong>9/21 二次調解破局：</strong>資方仍未提具體分潤對案，調解宣告不成立，工會隨即啟動罷工投票程序。</li>
+                  <li><strong>10/1–10/6 會員投票：</strong>針對入冊 2,258 名會員進行直接無記名投票（6 日晚間開票）。</li>
+                  <li><strong>10/7 公布結果：</strong>2,012 人投票中獲 <strong>1,994 票同意</strong>（佔全體會員 88.3%），正式取得合法罷工權。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 10/21 (綠/左) -->
+        <div class="t-row left theme-green">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">10 / 21</span></div>
+              <div class="event-title">台中工會簽約爭議、桃園協商破局</div>
+              <div class="event-desc">
+                <p><strong>台中工會黑箱簽約：</strong>台中工會僅以 9 人代表便替上萬名會員私下簽約，不僅未依會員授權的四項訴求談判，程序上更跳過會員投票認可；幹部被指綁架工會、故意不理會會員公開合約的請求（至今無一般會員知曉簽約全文），且因幹部單方面宣稱達成和解，直接終止了台中工會合法取得罷工權的程序。</p>
+                <p><strong>桃園協商破局：</strong>同日下午桃園工會因拒絕資方「先簽保密條款才能看台中合約」的要求，協商破局。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 10/22 (紅/右) -->
+        <div class="t-row right theme-red">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">10 / 22</span></div>
+              <div class="event-title">台灣半導體史上首場合法罷工</div>
+              <div class="event-desc">桃園工會 11 名幹部發動 24 小時警告性罷工；同日美光董事長盧東暉召開記者會對外說明部分協議條件。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. 10/27 (青/左) -->
+        <div class="t-row left theme-teal">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">10 / 27</span></div>
+              <div class="event-title">遞件申請「台灣美光關係企業工會（關工）」</div>
+              <div class="event-desc">桃園工會獲跨廠區逾 7,535 名員工連署，向桃市府勞動局遞件申請成立關係企業工會（目前卡在等待經濟部與勞動部函覆認定）。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. 11/5 - 11/6 (黃/右) -->
+        <div class="t-row right theme-yellow">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">11 / 05–06</span></div>
+              <div class="event-title">新廠停工傳聞與洩密交保風波</div>
+              <div class="event-desc">外媒爆 Fab 11E 停工；第三次協商後資方控會議照片外流報警，工會幹部遭約談交保。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. 11/17 (綠/左) -->
+        <div class="t-row left theme-green">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">11 / 17</span></div>
+              <div class="event-title">上午赴政院陳情、下午重回談判桌</div>
+              <div class="event-desc">經桃市府協調，工會上午赴行政院陳情（要求公開台中協議並加速核發關係企業工會證書）完畢後，下午依約重回談判桌進入新一輪調解。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. 11月下旬 (紅/右) -->
+        <div class="t-row right theme-red">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">11 月下旬</span></div>
+              <div class="event-title">會員投票否決資方團體協約草案</div>
+              <div class="event-desc">逾 8 成（1,567 票）投下反對票，拒絕限制言論與罷工權的「和平協議」條款。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. 11/26 (青/左) -->
+        <div class="t-row left theme-teal">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">11 / 26</span></div>
+              <div class="event-title">調解破局，董事長駁斥關廠傳聞</div>
+              <div class="event-desc">閉門協商 4 小時無共識；針對撤資關廠傳聞，董事長盧東暉會中駁斥過度渲染。</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="future-box">
+        <h3>接下來看什麼？（關鍵日程）</h3>
+        <ul>
+          <li><strong>12月2日（預計）：</strong>桃園工會將提出「工會修改版」協約條文（不再堅持加碼薪酬，聚焦獎金公式透明與刪除限縮勞動三權的條款）。</li>
+          <li><strong>12月4日（預計）：</strong>勞資雙方將於上午 9 時在桃園市政府進行新一輪第三次調解。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 分頁 3：輿論戰垂直時間軸 -->
+    <div id="media-tl" class="tab-content">
+      <div class="v-timeline">
+
+        <!-- 1. 11/10 Emmy Hu (紅/左) -->
+        <div class="t-row left theme-red">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">11 / 10</span></div>
+              <div class="event-title">Emmy Hu 首篇臉書引爆話題</div>
+              <div class="event-desc">引述外媒停工報導，反諷桃園市長張善政先搞掉台積電、再搞掉美光。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 11月下旬 鏡週刊偏頗帶風向報導 (黃/右) -->
+        <div class="t-row right theme-yellow">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">11 月下旬</span></div>
+              <div class="event-title">《鏡週刊》單方面引述資方說法帶風向</div>
+              <div class="event-desc">
+                <p>在勞資調解關鍵期接連刊出偏頗報導，未向桃園工會核實即片面採信匿名「知情人士」說法：</p>
+                <ul class="detail-list yellow-accent">
+                  <li><strong>抹黑基層訴求：</strong>將工會爭取獎金算式透明與反對「和平義務」條款，扭曲為「少數幹部綁架員工、貪得無厭嚇跑外資」。</li>
+                  <li><strong>美化黑箱協議：</strong>避談台中工會 9 人黑箱簽約與內部打壓，誤導外界以為「多數員工已滿意接受資方條件」。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 11/26 謝金河關廠警告 (綠/左) -->
+        <div class="t-row left theme-green">
+          <div class="axis-dot"></div>
+          <div class="t-side">
+            <div class="stem-line"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="t-info">
+              <div class="date-header"><span class="l-bracket"></span><span class="date-text">11 / 26</span></div>
+              <div class="event-title">謝金河清晨拋「關廠資遣 3,000 人」警告</div>
+              <div class="event-desc">調解當天引述美光高層稱恐暫停 1.6 兆投資並關閉桃園廠；隨後遭美光與桃市府雙雙否認。</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      資料彙整自公開新聞報導、財報數據、調解紀錄與工會陳情資料，可直接部署於 GitHub Pages。
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
+```[cite: 1, 2, 3, 4]
